@@ -1,0 +1,10 @@
+{
+  "name": "IPA Manager",
+  "short_name": "IPA Manager",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090914",
+  "theme_color": "#090914",
+  "description": "Importă, explorează și extrage arhive IPA local.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090914">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IPA Manager">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>IPA Manager</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">IPA</div><div><h1>IPA Manager</h1><p>File explorer</p></div></div>
+      <span class="status">LOCAL</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">YOUR IOS FILE WORKSPACE</div>
+        <h2>Explorează-ți<br><span>fișierele IPA.</span></h2>
+        <p>Importă o arhivă IPA, vezi conținutul și extrage fișierele pe care vrei să le păstrezi.</p>
+        <label class="primary-btn" for="fileInput">＋ Alege un fișier IPA</label>
+        <input id="fileInput" type="file" accept=".ipa,.zip,application/zip">
+        <div class="hint">Fișierul este procesat local în browser.</div>
+      </section>
+
+      <section class="stats">
+        <div class="stat"><span class="stat-label">FIȘIER</span><strong id="fileName">Niciunul</strong></div>
+        <div class="stat"><span class="stat-label">ELEMENTE</span><strong id="fileCount">—</strong></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><div class="eyebrow">APP DETAILS</div><h3>Informații aplicație</h3></div><span class="chip" id="appBadge">Așteaptă IPA</span></div>
+        <div class="details" id="details">
+          <div class="empty">Importă un IPA pentru a încerca să citești numele, versiunea și Bundle ID din Info.plist.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><div class="eyebrow">ARCHIVE CONTENTS</div><h3>Conținutul arhivei</h3></div><button class="text-btn" id="extractAll" disabled>Extrage tot</button></div>
+        <input id="searchInput" class="search" type="search" placeholder="Caută în fișiere..." disabled>
+        <div id="entries" class="entries"><div class="empty">Fișierele vor apărea aici după import.</div></div>
+      </section>
+
+      <section class="notice">
+        <strong>Despre instalarea aplicațiilor</strong>
+        <p>IPA Manager poate explora și extrage arhive IPA. Nu poate instala direct alte aplicații pe iPhone. Instalarea unui IPA necesită semnare validă și o metodă de distribuție acceptată de Apple.</p>
+      </section>
+    </main>
+    <footer>IPA MANAGER <span>•</span> Fișierele rămân pe dispozitivul tău</footer>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
